@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4efe4">
+<meta name="description" content="YDS Defteri — kendi kelime kartların, aralıklı tekrar, konu anlatımları ve soru takibi. Reklamsız, ücretsiz, cihazlar arası eşitlenen kişisel çalışma aracı.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="YDS Defteri">
+<title>YDS Defteri — kelime + konu + soru</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="stylesheet" href="styles.css?v=11">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 4.5h7.5A2.5 2.5 0 0 1 14 7v13H6.5A2.5 2.5 0 0 0 4 22V4.5Z"/>
+        <path d="M20 4.5h-3.5A2.5 2.5 0 0 0 14 7v13h5.5A2.5 2.5 0 0 1 22 22V4.5Z" opacity=".45"/>
+        <path d="M7.5 9h3.5M7.5 13h3.5" stroke-linecap="round"/>
+      </svg>
+      <div class="btext"><span>YDS Defteri</span><em>kişisel çalışma</em></div>
+    </div>
+    <div class="topbar-right">
+      <button class="chip" id="streakChip" title="Günlük seri">seri 0</button>
+      <button class="chip off" id="syncChip" title="Bulut durumu">yerel</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Tema değiştir">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="Bölümler">
+    <button data-view="today" class="on">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9Z"/></svg>
+      Bugün
+    </button>
+    <button data-view="words">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+      Kelimeler
+    </button>
+    <button data-view="study">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5.5h6.5A2.5 2.5 0 0 1 13 8v12H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M20 5.5h-4.5A2.5 2.5 0 0 0 13 8v12h6.5A2.5 2.5 0 0 1 22 22V5.5Z"/></svg>
+      Çalış
+    </button>
+    <button data-view="topics">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5v14a2 2 0 0 1 2-2h12V3H6a2 2 0 0 0-2 2Z"/><path d="M18 21H6a2 2 0 0 1-2-2"/></svg>
+      Konular
+    </button>
+    <button data-view="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 2.6 14H2.5a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7 1.7 1.7 0 0 0 4.3 5.1l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 2.6V2.5a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+      Ayarlar
+    </button>
+  </nav>
+
+  <main>
+    <section id="view-today" class="view active"></section>
+    <section id="view-words" class="view"></section>
+    <section id="view-study" class="view"></section>
+    <section id="view-topics" class="view"></section>
+    <section id="view-topic" class="view"></section>
+    <section id="view-exams" class="view"></section>
+    <section id="view-settings" class="view"></section>
+  </main>
+</div>
+
+<script src="data/seed.js?v=11"></script>
+<script src="data/bank.js?v=11"></script>
+<script src="data/hints.js?v=11"></script>
+<script src="data/exams.js?v=11"></script>
+    <script src="data/topics.js?v=11"></script>
+<script src="js/core.js?v=11"></script>
+<script src="js/words.js?v=11"></script>
+<script src="js/study.js?v=11"></script>
+<script src="js/lessons.js?v=11"></script>
+<script src="js/exams.js?v=11"></script>
+    <script src="js/app.js?v=11"></script>
+</body>
+</html>
